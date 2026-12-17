@@ -62,7 +62,22 @@ For an algebraic unit the case $p=2$ reads
 where $\alpha_1,\ldots,\alpha_d$ are its conjugates.
 \end{theorem}
 
-The proof is independent of any new conjectural height inequality. We will in fact obtain the following family of constraints on the distribution of conjugate moduli.
+\subsection*{Related work}
+Two earlier preprints treat the same range $2\le p\le\infty$ with
+the normalization above. In November 2026, shou~\cite{Shou} reported
+the stronger bound $\Tp(\alpha)\ge\sqrt{(\log 2)/5}$, using a trace
+map, integral Pad\'e approximants and divisibility of rectangular
+Hankel minors. In December 2026, Huang~\cite[Theorem~1]{Huang}
+reported $\Tp(\alpha)\ge\sqrt2/(3+\sqrt2)$ and supplied a Lean
+formalization based on finite coefficient estimates. We have not
+independently verified either preprint. We claim neither priority for
+the range of exponents nor optimality of the constant.
+
+Huang~\cite[\S\S2, 4]{Huang} also estimates each slit beyond a disk
+of variable radius. For units, he pairs \eqref{eq:clip} with its
+analogue for $\alpha^{-1}$. We use overlap on each ray in the
+reciprocal case to obtain \eqref{eq:omit}. Neither earlier height
+bound is needed in our proof.
 
 \begin{prop}\label{pr:clip}
 For every non-torsion algebraic integer $\alpha\ne0$, put $x_i=\log|\alpha_i|$. For every real $t>0$,
@@ -97,7 +112,10 @@ Write $B=\cl{\mathbb D}_R$, $K_j=B\cup[0,w_j]$ and $K=\bigcup_j K_j$. On the ext
               \log\frac{\capc(K)}R\le
                          \sum_j \log\frac{\capc(K_j)}R .
 \]
-This comparison uses the common disk. No general subadditivity of capacity for disjoint sets is needed.
+As in Huang~\cite[\S2]{Huang}, we can also iterate Renggli's inequality~\cite{Renggli}
+$\capc(U\cup V)\capc(U\cap V)\le\capc(U)\capc(V)$
+since every intersection contains $B$. The Green function comparison
+and the single-slit formula below also appear in \cite{Shou}.
 
 To calculate one increment, scale by $R^{-1}$ and rotate the slit to $[1,\exp a_j]$. The Joukowski map $z\mapsto z+1/z$ has leading coefficient one at infinity. It maps the exterior of this slit disk conformally onto the complement of $[-2,2\cosh a_j]$, preserving capacity. The latter is the length of the interval divided by four. Thus
 \[
@@ -107,7 +125,6 @@ To calculate one increment, scale by $R^{-1}$ and rotate the slit to $[1,\exp a_
 Finally $\log\cosh x<x^2/2$ for $x>0$, by integrating $\tanh x<x$.
 \end{proof}
 
-\newpage
 \section{The arithmetic obstruction}
 The following is the part of Dimitrov's argument \cite{Dim} that we need. A short proof is included to clarify multiplicities, which matter for the Euclidean estimate.
 
@@ -170,7 +187,16 @@ We improve this by accounting for segments on the same ray. A nonreciprocal unit
 \[
             r=\#\{i:x_i>0\},\qquad m=\log M(\alpha),\qquad A=\Ttwo(\alpha).
 \]
-The conjugate $1/\overline{\alpha_i}$ of each exterior $\alpha_i$ lies inside the disk on the very same ray, also after taking the second or fourth power. Thus we may omit all the interior conjugates in the slit calculation. If squaring was used to remove opposite conjugates, this omission is made for $\beta$ and transferred back with the same factor $e$, since signs of logarithms are preserved. Using $\sum_{x_i>0}x_i^2=A^2/(2d)$ gives
+Pritsker~\cite[eqs.~(2.2)--(2.3)]{Pritsker} pairs conjugates related
+by reflection in the unit circle to shorten the cuts in a house
+estimate. Here the conjugate $1/\overline{\alpha_i}$ of each exterior
+$\alpha_i$ lies on the same ray and has modulus less than one. This
+remains true after taking the second or fourth power. Thus we may omit
+the interior conjugates in the slit calculation, retaining all
+conjugates on the unit circle. If squaring was used to remove opposite
+conjugates, this omission is made for $\beta$ and transferred back with
+the same factor $e$, since signs of logarithms are preserved. Using
+$\sum_{x_i>0}x_i^2=A^2/(2d)$ gives
 \begin{equation}\label{eq:omit}
              4t< 2(d-r)t^2+12tm+\frac{10A^2}{d} .
 \end{equation}
@@ -216,7 +242,10 @@ The product formula expresses the height difference as one half the sum of the m
 For sharpness take a fixed positive real algebraic unit $a>1$ and its positive $j$th roots. Their degrees are at most $j\deg a$, tend to infinity by Northcott's theorem, and all conjugate logarithms are $O_a(1/j)$. Thus the displayed height difference is $O_a(1/d^2)$.
 \end{proof}
 
-Thus along any putative sequence with $m\to0$, the Euclidean measures have lower limit at least $1/\sqrt5$, and the degrees times the largest logarithms tend to infinity. This is compatible with the mass being carried by very few conjugates. For instance a Salem number has just two nonzero conjugate logarithms and $\Ttwo=\sqrt{2d}\,m$. The method does not bound $m$ from below by an absolute constant in such a situation. The failure of a general product-of-lengths criterion for arbitrary radial sets is also relevant here, see \cite{IRZ}.
+Thus along any putative sequence with $m\to0$, we have
+$\liminf\Ttwo\ge1/\sqrt5$, a conclusion also obtained by Huang
+\cite[Theorem~7]{Huang}. The degrees times the largest absolute
+logarithms tend to infinity. This is compatible with the mass being carried by very few conjugates. For instance a Salem number has just two nonzero conjugate logarithms and $\Ttwo=\sqrt{2d}\,m$. The method does not bound $m$ from below by an absolute constant in such a situation. The failure of a general product-of-lengths criterion for arbitrary radial sets is also relevant here, see \cite{IRZ}.
 
 \section{What the capacity test alone can prove}\label{sec:limit}
 Van Ittersum, Ringeling and Zudilin \cite{IRZ} show that capacity at least one for a radial set does not by itself force a constant product gap. Here we impose additional conditions motivated by conjugate sets, including the same test on all powers. This distinguishes the analytic obstruction from the arithmetic question for $p<2$.
@@ -297,12 +326,30 @@ See also \href{https://arxiv.org/abs/1912.12545}{arXiv:1912.12545} for the squar
 \bibitem{FM} P. Fili and Z. Miner.
 \href{https://arxiv.org/abs/0911.1975}{Orthogonal decomposition of the space of algebraic numbers and Lehmer's problem}. \href{https://arxiv.org/abs/0911.1975}{\texttt{arXiv:0911.1975}}.
 See Conjecture 1, $(\ast_p)$, and Theorem 4.
+\bibitem{Huang} Z. Huang.
+\emph{The $L^p$ Lehmer problem and the first minimum of the unit lattice}.
+Zenodo preprint, 14 December 2026.
+\href{https://doi.org/10.5281/zenodo.25185434}{v1, doi:10.5281/zenodo.25185434}.
+\href{https://doi.org/10.5281/zenodo.25188440}{v2, doi:10.5281/zenodo.25188440}.
+References to sections and theorems use v2.
 \bibitem{IRZ} J.-W. M. van Ittersum, B. Ringeling and W. Zudilin.
 \href{https://arxiv.org/abs/2105.14837}{Hedgehogs in Lehmer's problem}.
 \emph{Bull. Aust. Math. Soc.} \textbf{105} (2022), 236--242.
+\bibitem{Pritsker} I. E. Pritsker.
+House of algebraic integers symmetric about the unit circle.
+\emph{J. Number Theory} \textbf{236} (2022), 388--403.
+\href{https://doi.org/10.1016/j.jnt.2021.07.026}{doi:10.1016/j.jnt.2021.07.026}.
+\bibitem{Renggli} H. Renggli.
+An inequality for logarithmic capacities.
+\emph{Pacific J. Math.} \textbf{11} (1961), 313--314.
+\href{https://doi.org/10.2140/pjm.1961.11.313}{doi:10.2140/pjm.1961.11.313}.
 \bibitem{Saff} E. B. Saff.
 \href{https://arxiv.org/abs/1010.3760}{Logarithmic potential theory with applications to approximation theory}. \href{https://arxiv.org/abs/1010.3760}{\texttt{arXiv:1010.3760}}.
 \emph{Surv. Approx. Theory} \textbf{5} (2010), 165--200.
+\bibitem{Shou} shou.
+\emph{A uniform lower bound for the degree-scaled L2 height}.
+Zenodo preprint, version 2.0, 12 November 2026.
+\href{https://doi.org/10.5281/zenodo.24143384}{doi:10.5281/zenodo.24143384}.
 \bibitem{Smy} C. J. Smyth.
 \href{https://arxiv.org/abs/math/0701397}{The Mahler measure of algebraic numbers: a survey}. \href{https://arxiv.org/abs/math/0701397}{\texttt{arXiv:math/0701397}}.
 2007, revised 2008, \S5.1.

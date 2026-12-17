@@ -2,7 +2,7 @@
 
 [Paper](paper/L2_Lehmer.pdf) · [Lean theorem](LpLehmer.lean) · [Proof guide](docs/ProofGuide.md) · [中文说明](docs/README.zh-CN.md)
 
-We prove [Fili and Miner’s Conjecture 1](https://arxiv.org/pdf/0911.1975#page=4) **for every exponent $2\le p\le\infty$**, with one constant independent of both the exponent and the algebraic number. The Lean 4 proof includes the endpoint $p=\infty$.
+This repository gives a Lean 4 proof of [Fili and Miner’s Conjecture 1](https://arxiv.org/pdf/0911.1975#page=4) **for every exponent $2\le p\le\infty$**, including the endpoint $p=\infty$. Two earlier preprints address the same range. The bound here uses one constant independent of both the exponent and the algebraic number.
 
 For every nonzero algebraic number $\alpha$ that is not a root of unity, let $d=[\mathbb Q(\alpha):\mathbb Q]$. Then
 
@@ -14,6 +14,22 @@ $$
 Here $f_\alpha(y)=\log\lvert\alpha\rvert_y$ on the Allcock–Vaaler space of places of $\overline{\mathbb Q}$. We use the degree of $\alpha$ itself. The classical Lehmer conjecture corresponds to $p=1$ and remains outside the range of this result.
 
 **Review status.** This is a research draft with a machine-checked proof of the displayed bound. Independent mathematical review is pending. The assertion concerns the stated inequality and makes no claim of priority or optimality.
+
+## Prior work and comparison
+
+All three bounds below use the same degree-scaled height $m_p$. The constants are listed in order of public release.
+
+| Work | Lower bound for $2\le p\le\infty$ | Approach |
+|---|---|---|
+| shou, [*A uniform lower bound for the degree-scaled L2 height*](https://doi.org/10.5281/zenodo.24143384), 12 Nov 2026 | $\sqrt{(\log 2)/5}\approx 0.372330$ | Trace-plane capacity, integral Padé approximants and rectangular Hankel minors |
+| Zichen Huang, [*The Lᵖ Lehmer problem and the first minimum of the unit lattice*](https://doi.org/10.5281/zenodo.25188440), 14 Dec 2026 ([v1](https://doi.org/10.5281/zenodo.25185434), [Lean project](https://github.com/Moonlight-1210/lp-lehmer-unit-lattice)) | $\sqrt{2}/(3+\sqrt{2})\approx 0.320377$ | Paired slit estimates for $\alpha$ and $\alpha^{-1}$ |
+| [This project](LpLehmer.lean), 17 Dec 2026 | $\sqrt{2/19}\approx 0.324443$ | Omit redundant segments on the same ray for reciprocal units |
+
+The first two entries report the authors’ preprint claims. We have not independently verified either proof or rerun Huang’s Lean project. Our constant is larger than Huang’s and smaller than the one reported by shou.
+
+The overlap extends to the method. Both earlier papers use the single-slit capacity formula. Huang’s [Sections 2 and 4](https://github.com/Moonlight-1210/lp-lehmer-unit-lattice/blob/ea2b16a90111a496399d050c540d42abc5c6f628/Paper/Lehmer-Lp.tex#L238-L280) also use a variable disk and derive the [same truncated quadratic inequality for units](https://github.com/Moonlight-1210/lp-lehmer-unit-lattice/blob/ea2b16a90111a496399d050c540d42abc5c6f628/Paper/Lehmer-Lp.tex#L517-L527) as Proposition 2 of our paper. The common-disk comparison follows from [Renggli’s capacity inequality (1961)](https://doi.org/10.2140/pjm.1961.11.313). [Pritsker (2022)](https://doi.org/10.1016/j.jnt.2021.07.026) previously paired reflected conjugates to shorten cuts in a bound for the house.
+
+Our formalization constructs a [product of holomorphic slit factors](LpLehmer/Geometry/ProductDisk.lean) and proves the [identification with the Allcock–Vaaler norm](LpLehmer/Measure/Final.lean). The two preprints’ height bounds are not assumptions of the Lean proof.
 
 ## Why the same constant works throughout the range
 

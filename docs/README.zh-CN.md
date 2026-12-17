@@ -2,7 +2,7 @@
 
 [English](../README.md) · [论文 PDF](../paper/L2_Lehmer.pdf) · [主定理](../LpLehmer.lean) · [核验记录](../verification/Verification.txt)
 
-我们证明了 [Fili–Miner 原论文第 4 页猜想 1](https://arxiv.org/pdf/0911.1975#page=4) **在整个 $2\le p\le\infty$ 范围内成立**。同一个常数适用于所有这些指数及所有非零、非单位根的代数数 $\alpha$。
+本项目给出 [Fili–Miner 原论文第 4 页猜想 1](https://arxiv.org/pdf/0911.1975#page=4) **在整个 $2\le p\le\infty$ 范围内的 Lean 4 证明**。此前已有两份预印本讨论同一范围。这里的统一常数适用于所有这些指数及所有非零、非单位根的代数数 $\alpha$。
 
 $$
 [\mathbb Q(\alpha):\mathbb Q]\,
@@ -11,6 +11,22 @@ $$
 $$
 
 这里 $Y$ 是代数闭包的所有位置，$\lambda$ 是 Allcock–Vaaler 测度。次数取 $\alpha$ 本身的次数。主定理覆盖任意实指数 $p\ge2$ 以及无穷端点。经典 Lehmer 猜想对应 $p=1$，本项目未解决该情形，也不对 $1<p<2$ 作出结论。
+
+## 先行工作与常数比较
+
+下表按公开时间排列。三项工作使用相同的次数归一化，均覆盖 $2\le p\le\infty$。
+
+| 工作 | 下界常数 | 方法 |
+|---|---|---|
+| shou，[《A uniform lower bound for the degree-scaled L2 height》](https://doi.org/10.5281/zenodo.24143384)，2026 年 11 月 12 日 | $\sqrt{(\log 2)/5}\approx 0.372330$ | 迹平面上的容量估计、整系数 Padé 逼近与矩形 Hankel 矩阵的子式 |
+| Zichen Huang，[《The Lᵖ Lehmer problem and the first minimum of the unit lattice》](https://doi.org/10.5281/zenodo.25188440)，2026 年 12 月 14 日（[第一版](https://doi.org/10.5281/zenodo.25185434)、[Lean 项目](https://github.com/Moonlight-1210/lp-lehmer-unit-lattice)） | $\sqrt{2}/(3+\sqrt{2})\approx 0.320377$ | 配对估计 $\alpha$ 和 $\alpha^{-1}$ 的径向狭缝 |
+| [本项目](../LpLehmer.lean)，2026 年 12 月 17 日 | $\sqrt{2/19}\approx 0.324443$ | 对互反单位删去同一射线上被覆盖的线段 |
+
+前两行列出各自预印本报告的结果。我们尚未独立核验这两份证明，也未重新运行 Huang 的 Lean 项目。本项目的常数高于 Huang 的常数，低于 shou 报告的常数。我们不主张首次解决这一范围，也不主张常数最优。
+
+两份先行工作均使用了单条径向狭缝的容量公式。Huang 还使用了[可变半径圆盘](https://github.com/Moonlight-1210/lp-lehmer-unit-lattice/blob/ea2b16a90111a496399d050c540d42abc5c6f628/Paper/Lehmer-Lp.tex#L238-L280)，并对单位推导出[与本文命题 2 相同的截断平方和不等式](https://github.com/Moonlight-1210/lp-lehmer-unit-lattice/blob/ea2b16a90111a496399d050c540d42abc5c6f628/Paper/Lehmer-Lp.tex#L517-L527)。公共圆盘上的容量比较可由 [Renggli 1961 年的不等式](https://doi.org/10.2140/pjm.1961.11.313)推出。[Pritsker 2022 年的论文](https://doi.org/10.1016/j.jnt.2021.07.026)已用关于单位圆对称的共轭元配对来缩短割线，研究最大共轭模。
+
+本项目的 Lean 证明构造了[单缝全纯因子的乘积](../LpLehmer/Geometry/ProductDisk.lean)，并证明了[与 Allcock–Vaaler 空间上范数的对应](../LpLehmer/Measure/Final.lean)。形式化证明没有假设上述两份预印本的高度下界。
 
 ## 为什么可以从 2 推广到无穷
 
