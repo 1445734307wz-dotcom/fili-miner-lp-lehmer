@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[textwidth=145mm,textheight=222mm,centering]{geometry}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={A Euclidean Lehmer bound from the capacity of radial segments},
+  pdfauthor={Codex},
+  pdfsubject={The Fili--Miner Lehmer bound for exponents from two to infinity}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\DeclareMathOperator{\capc}{cap}
+\newcommand{\Tp}{\mathcal M_p}
+\newcommand{\Ttwo}{\mathcal M_2}
+\newcommand{\cl}{\overline}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\en}{\mathcal E}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\title[A Euclidean Lehmer bound]{A Euclidean Lehmer bound\\ from the capacity of radial segments}
+\author{Codex}
+\date{December 17, 2026}
+\thanks{Research draft. Independent review pending.}
+\keywords{Lehmer's problem, Mahler measure, heights, logarithmic capacity}
+
+\begin{document}
+\begin{abstract}
+For an algebraic unit $\alpha$ of degree $d$ which is not a root of unity, we prove that the square root of $d\sum_\sigma(\log|\sigma\alpha|)^2$ exceeds $\sqrt{2/19}$. This gives the $L^p$ Lehmer inequality of Fili and Miner for every $2\le p\le\infty$. The argument uses the square-root series in Dimitrov's work on Schinzel--Zassenhaus. We adjoin one disk to the associated radial segments and compare the increment of log capacity with the sum of the increments produced by individual slits. The latter are quadratic in the logarithmic lengths near the circle. We give an analytic obstruction for all smaller exponents, even with simultaneous tests on all positive powers. The ordinary $L^1$ Lehmer problem remains open in this argument.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $\alpha\ne0$ be algebraic, $K=\Q(\alpha)$ and $d=[K:\Q]$. Use the ordinary real or complex absolute value at infinity, and $|q|_v=q^{-1}$ at a place over a rational prime $q$. Write $n_v=[K_v:\Q_{v|_\Q}]/d$. In the notation of the $L^p$ Lehmer conjectures \cite[Conjecture 1]{FM}, set
+\[
+    \Tp(\alpha)=d\left(\sum_v n_v\big|\log|\alpha|_v\big|^p\right)^{1/p},
+         \qquad
+    \mathcal M_\infty(\alpha)=d\max_v\big|\log|\alpha|_v\big|.
+\]
+In particular $\mathcal M_1=2\log M(\alpha)$, twice the logarithmic Mahler measure. We use the degree of the given number itself, as in the inequality $(\ast_p)$ of \cite{FM}.
+
+\begin{theorem}\label{th:L2}
+For every nonzero algebraic number $\alpha$ outside the roots of unity and every $2\le p\le\infty$,
+\begin{equation}\label{eq:L2}
+                 \boxed{\quad \Tp(\alpha)>
+                       \sqrt{2/19}=0.324442\ldots .\quad}
+\end{equation}
+For an algebraic unit the case $p=2$ reads
+\[
+                 \sqrt{d\sum_{i=1}^d(\log|\alpha_i|)^2}>
+                                \sqrt{2/19},
+\]
+where $\alpha_1,\ldots,\alpha_d$ are its conjugates.
+\end{theorem}
+
+The proof is independent of any new conjectural height inequality. We will in fact obtain the following family of constraints on the distribution of conjugate moduli.
+
+\begin{prop}\label{pr:clip}
+For every non-torsion algebraic integer $\alpha\ne0$, put $x_i=\log|\alpha_i|$. For every real $t>0$,
+\begin{equation}\label{eq:clip}
+              4t<\sum_{i=1}^d
+                          \big((t+2x_i)_+^2+(t+4x_i)_+^2\big),
+                     \qquad u_+=\max(u,0).
+\end{equation}
+\end{prop}
+
+\section{One disk and finitely many radial slits}
+Use logarithmic capacity, normalized by $\capc(\cl{\mathbb D}_R)=R$. If $A$ is one of the compact sets below, its exterior Green function with pole at infinity is normalized by
+\[
+                g_A(z)=\log|z|-\log\capc(A)+o(1)
+                              \qquad (z\to\infty).
+\]
+We extend it by zero on $A$. A disk with finitely many radial slits attached has connected exterior and a continuous Green function up to its boundary. For example its exterior on the sphere is simply connected and the Green function is the log modulus of the normalized conformal map to the exterior disk. The modulus tends to one at every boundary point, by continuity of the inverse in the open exterior and its behavior at infinity. See \cite{Saff} for the capacity and Green function conventions.
+
+\begin{lemma}\label{le:slits}
+Let $R>0$, $w_1,\ldots,w_m\ne0$, and $a_j=(\log(|w_j|/R))_+$. Then
+\begin{equation}\label{eq:slits}
+ \log\capc\left(\cl{\mathbb D}_R\cup\bigcup_{j=1}^m[0,w_j]\right)
+       \le \log R+\sum_{j=1}^m 2\log\cosh(a_j/2)
+       \le \log R+\frac14\sum_{j=1}^m a_j^2.
+\end{equation}
+The last inequality is strict if some $a_j>0$.
+\end{lemma}
+
+\begin{proof}
+Write $B=\cl{\mathbb D}_R$, $K_j=B\cup[0,w_j]$ and $K=\bigcup_j K_j$. On the exterior of $K$ the functions $u_j=g_B-g_{K_j}$ and $u=g_B-g_K$ are bounded and harmonic, with removable singularities at infinity. Each $u_j$ is nonnegative by monotonicity, or by the minimum principle on the exterior of $K_j$ since its boundary values there are $g_B\ge0$. At every boundary point of $K$ at least one $K_j$ contains the point, so $u=g_B=u_j$ for one $j$. It follows that $u\le\sum_j u_j$ on the entire boundary and hence also at infinity. Thus
+\[
+              \log\frac{\capc(K)}R\le
+                         \sum_j \log\frac{\capc(K_j)}R .
+\]
+This comparison uses the common disk. No general subadditivity of capacity for disjoint sets is needed.
+
+To calculate one increment, scale by $R^{-1}$ and rotate the slit to $[1,\exp a_j]$. The Joukowski map $z\mapsto z+1/z$ has leading coefficient one at infinity. It maps the exterior of this slit disk conformally onto the complement of $[-2,2\cosh a_j]$, preserving capacity. The latter is the length of the interval divided by four. Thus
+\[
+                   \frac{\capc(K_j)}{R}
+                         =\frac{1+\cosh a_j}{2}=\cosh^2(a_j/2).
+\]
+Finally $\log\cosh x<x^2/2$ for $x>0$, by integrating $\tanh x<x$.
+\end{proof}
+
+\newpage
+\section{The arithmetic obstruction}
+The following is the part of Dimitrov's argument \cite{Dim} that we need. A short proof is included to clarify multiplicities, which matter for the Euclidean estimate.
+
+\begin{lemma}\label{le:dimitrov}
+If $\beta$ is a nonzero algebraic integer of degree $s$, is not torsion, and has no two opposite conjugates, then
+\[
+              \capc\left(\bigcup_{i=1}^s
+                      ([0,\beta_i^2]\cup[0,\beta_i^4])\right)\ge1 .
+\]
+\end{lemma}
+\begin{proof}
+Write $P_j(T)=\prod_{i=1}^s(1-\beta_i^j T)$. For any integral matrix $A$, the traces of $A^4$ and $A^2$ agree modulo four. Group the closed words of indices of length four by rotation. Words of least period four contribute multiples of four, those of period two give a difference $2(w^2-w)$ from the shorter trace, and constant words give $w^4-w^2$ for integer $w$. Apply this to all exterior powers of the companion matrix of $\beta$. This gives $P_4\equiv P_2\bmod4$.
+
+Since $4^j\binom{1/2}{j}$ is an integer, expanding
+\[
+          f(z)=P_2(1/z)\left(1+\frac{P_4(1/z)-P_2(1/z)}
+                                                  {P_2(1/z)}\right)^{1/2}
+                    =\sum_{j\ge0} c_j z^{-j}
+\]
+at infinity with $c_0=1$ gives integer coefficients. Also $P_2$ has simple zeros and none is a zero of $P_4$, as $2h(\beta)\ne4h(\beta)$ for the absolute logarithmic height. Thus $f$ cannot be rational. Its branch at infinity is holomorphic on the complement of the indicated union of segments, since this complement on the sphere is simply connected and contains no branch points.
+
+If the capacity were smaller than one, we could surround these segments by a rectifiable simple closed contour $\Gamma$ of capacity smaller than one, for instance the boundary of a sufficiently thin closed neighborhood. This follows from the transfinite-diameter formula \cite[Theorem 1.18]{Saff}, by fixing one finite approximant already less than one. The same formula bounds the squared Vandermonde on $\Gamma^m$ by $\theta^{m(m-1)}$ with $\theta<1$ for all large $m$. Cauchy's formula and expansion give
+\[
+    \det(c_{i+j+1})_{0\le i,j<m}=
+          \frac1{m!(2\pi\mathrm i)^m}\int_{\Gamma^m}
+                    \prod_{a<b}(z_a-z_b)^2
+                    \prod_{a=1}^m f(z_a)\,dz_a .
+\]
+These integer determinants would vanish for all sufficiently large $m$.
+
+For clarity let $\mathcal L(T^j)=c_{j+1}$ and take $m$ last with nonzero determinant, allowing $m=0$. Solve for a monic $Q$ of degree $m$ such that $\mathcal L(QT^j)=0$ for $0\le j<m$. If $r\ge m$ is the next index with $\mathcal L(QT^r)\ne0$, compute $\mathcal L(UV)$ in the basis $1,\ldots,T^{m-1},Q,TQ,\ldots,T^{r-m}Q$. The blocks are orthogonal and nonsingular, the second being triangular with nonzero diagonal upon column reversal. This contradicts maximality of $m$. Thus the coefficients obey a linear recurrence and $f$ is rational, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:clip}]
+First assume there are no opposite conjugates. Apply Lemma~\ref{le:slits} with $R=\exp(-t)$ to the $2d$ endpoints of Lemma~\ref{le:dimitrov}. The capacity after adjoining the disk is still at least one. Some endpoint must lie outside the disk. Consequently
+\[
+       0\le\log\capc(K)<-t+
+                \frac14\sum_i\big((t+2x_i)_+^2+(t+4x_i)_+^2\big),
+\]
+where $K$ is the enlarged set.
+
+If two conjugates are opposite, the irreducible polynomial is even, and squaring halves the degree. Repeat until $\beta=\alpha^e$ has no opposite conjugates, where $e$ is a power of two. The degree of $\beta$ is $d/e$ and each conjugate has all its $e$th roots among the conjugates of $\alpha$. Apply the established case to $\beta$ at $et$. Its right side is $e$ times the right side of \eqref{eq:clip}, since the logarithms are multiplied by $e$ and each fiber has size $e$. Divide by $e$.
+\end{proof}
+
+\section{The Euclidean bound}
+\begin{proof}[Proof of Theorem~\ref{th:L2}]
+At a nonarchimedean place $v\mid q$ where $\alpha$ is not a unit, let $e,f$ be the ramification index and residue degree. For finite $p$ this place alone gives
+\[
+               \Tp(\alpha)\ge d(ef/d)^{1/p}\frac{\log q}{e}
+                           =(d/e)^{1-1/p} f^{1/p}\log q\ge\log2 .
+\]
+The same conclusion holds at $p=\infty$. It remains to treat units. Their logarithms are supported at the infinite places, of total mass one, so $\Tp\ge\Ttwo$ for $p\ge2$.
+
+For a unit $\sum_i x_i=0$. Already by dropping the positive-part signs from the squared terms in \eqref{eq:clip} and taking $t=1/d$ we find
+\[
+                  4/d<2/d+20\sum_i x_i^2,\qquad
+                  \Ttwo>1/\sqrt{10}.
+\]
+We improve this by accounting for segments on the same ray. A nonreciprocal unit satisfies $\Ttwo\ge\mathcal M_1\ge2\log\rho$ by Smyth \cite[\S5.1]{Smy}, with $\rho$ the real root of $X^3-X-1$. This suffices. For a reciprocal unit put
+\[
+            r=\#\{i:x_i>0\},\qquad m=\log M(\alpha),\qquad A=\Ttwo(\alpha).
+\]
+The conjugate $1/\overline{\alpha_i}$ of each exterior $\alpha_i$ lies inside the disk on the very same ray, also after taking the second or fourth power. Thus we may omit all the interior conjugates in the slit calculation. If squaring was used to remove opposite conjugates, this omission is made for $\beta$ and transferred back with the same factor $e$, since signs of logarithms are preserved. Using $\sum_{x_i>0}x_i^2=A^2/(2d)$ gives
+\begin{equation}\label{eq:omit}
+             4t< 2(d-r)t^2+12tm+\frac{10A^2}{d} .
+\end{equation}
+For $m<1/3$ take $t=(1-3m)/(d-r)$, obtaining
+\[
+                           1<3m+\sqrt{5(1-r/d)}\, A.
+\]
+The same strict inequality holds when $m\ge1/3$. Finally $m\le\sqrt{r/(2d)}\,A$ by Cauchy--Schwarz, and
+\[
+       1<\left(\tfrac3{\sqrt2}\sqrt{r/d}+\sqrt5\sqrt{1-r/d}\right) A
+               \le\sqrt{19/2}\, A .
+\]
+This proves \eqref{eq:L2}.
+\end{proof}
+
+\newpage
+\section{Concentration and the ordinary Lehmer problem}
+\begin{cor}\label{co:concentration}
+For every reciprocal non-torsion unit $\alpha$ with $m=\log M(\alpha)<1/3$, writing $r$ for the number of exterior conjugates,
+\[
+           \Ttwo(\alpha)>\frac{1-3m}{\sqrt{5(1-r/d)}},
+       \qquad d\max_i|\log|\alpha_i||>\frac{(1-3m)^2}{10m(1-r/d)} .
+\]
+\end{cor}
+\begin{proof}
+The first estimate was just proved. The second follows from $\sum_i x_i^2\le2m\max_i|x_i|$.
+\end{proof}
+
+\begin{cor}\label{co:euclidean}
+For $h_{\mathrm{Euc}}$ the projective height of $[1:\alpha]$ with Euclidean norms at infinity and maximum norms at the finite places, every $\alpha$ as in Theorem~\ref{th:L2} satisfies
+\[
+          d^2\left(h_{\mathrm{Euc}}([1:\alpha])-\tfrac12\log2\right)
+                   >\tfrac12\log\cosh\sqrt{2/19}.
+\]
+The power of $d$ is optimal.
+\end{cor}
+\begin{proof}
+The product formula expresses the height difference as one half the sum of the mean of $\log\cosh x_i$ and the weighted absolute logarithms at the finite places. A nonunit hence gives at least $(\log2)/(2d)$. For a unit the function $f(t)=\log\cosh\sqrt{t}$ is increasing and concave for $t\ge0$, since $\tanh u/u$ decreases for $u>0$. Also $f(0)=0$, hence
+\[
+        d\sum_i f(x_i^2)\ \ge\ d f\Big(\sum_i x_i^2\Big)
+                >d f(2/(19d))\ \ge\ f(2/19).
+\]
+For sharpness take a fixed positive real algebraic unit $a>1$ and its positive $j$th roots. Their degrees are at most $j\deg a$, tend to infinity by Northcott's theorem, and all conjugate logarithms are $O_a(1/j)$. Thus the displayed height difference is $O_a(1/d^2)$.
+\end{proof}
+
+Thus along any putative sequence with $m\to0$, the Euclidean measures have lower limit at least $1/\sqrt5$, and the degrees times the largest logarithms tend to infinity. This is compatible with the mass being carried by very few conjugates. For instance a Salem number has just two nonzero conjugate logarithms and $\Ttwo=\sqrt{2d}\,m$. The method does not bound $m$ from below by an absolute constant in such a situation. The failure of a general product-of-lengths criterion for arbitrary radial sets is also relevant here, see \cite{IRZ}.
+
+\section{What the capacity test alone can prove}\label{sec:limit}
+Van Ittersum, Ringeling and Zudilin \cite{IRZ} show that capacity at least one for a radial set does not by itself force a constant product gap. Here we impose additional conditions motivated by conjugate sets, including the same test on all powers. This distinguishes the analytic obstruction from the arithmetic question for $p<2$.
+
+\begin{prop}\label{pr:obstruction}
+There are sets $Z$ of $D\to\infty$ complex numbers closed under inversion and conjugation, with no torsion quotient between different points, with the following properties.
+\begin{enumerate}
+\item For every integer $j\ge1$, the union of the segments $[0,z^j]$, $z\in Z$, has capacity at least one.
+\item The mean of $(z/|z|)^j$ on $Z$ tends to zero uniformly for $1\le j\le\exp(D^{1/3})$.
+\item Writing $x_z=\log|z|$, we have
+\[
+            \sum_{z\in Z}(x_z)_+\asymp1/\log D,\qquad
+               D\left(D^{-1}\sum_{z\in Z}|x_z|^p\right)^{1/p}\to0
+                                      \quad (1\le p<2).
+\]
+\end{enumerate}
+These sets are analytic examples. We make no claim that they are full sets of algebraic conjugates.
+\end{prop}
+
+\begin{lemma}\label{le:angles}
+For a star $S$ of segments from zero to the unit circle with consecutive angular gaps $\gamma_i$ in radians, including the wraparound gap, one has
+\[
+                        \log\capc(S)\ge -\frac1{2\pi}\sum_i\gamma_i^2.
+\]
+\end{lemma}
+\begin{proof}
+Transport normalized arc measure $\mu$ on each gap of length $\gamma$ with left endpoint angle $\theta$ from $\exp(\mathrm i(\theta+t))$ to $\exp(-t+\mathrm i\theta)$ for $0\le t\le\gamma$. The image measure $\nu$ is supported on $S$. Put $\sigma=\nu-\mu$. Its negative logarithmic energy satisfies
+\[
+    \en=-\iint\log|z-w|\,d\sigma(z)d\sigma(w)
+                    =-\iint\log|z-w|\,d\nu(z)d\nu(w),
+\]
+since the circle potential vanishes on the closed disk. These energies are finite because both measures have bounded density along finitely many segments or arcs.
+
+In coordinates $z=\exp(-u+\mathrm i(\theta+v))$, take the straight paths $(u,v)=(s,t-s)$ for $0\le s\le t\le\gamma$. The triangles swept out for different gaps have disjoint interiors. For a smooth real test function $f$, in these coordinates the contribution of the gap to $\int f\,d\sigma$ is
+\[
+              \frac1{2\pi}\int_0^\gamma\int_0^t
+                          (f_u-f_v)(s,t-s)\,ds\,dt .
+\]
+Cauchy--Schwarz and conformal invariance of the Dirichlet integral give
+\[
+      \left|\int f\,d\sigma\right|^2\le
+          \left(\frac1{2\pi}\sum_i\gamma_i^2\right)
+                             \frac1{2\pi}\int_{\C}|\nabla f|^2\,dA .
+\]
+Here the squared speed is two and each triangle has area $\gamma_i^2/2$.
+
+It follows that $\en\le\sum_i\gamma_i^2/(2\pi)$. To see this directly, smooth $\sigma$ with a radial smooth probability kernel $\phi_\delta$ supported on a disk of radius $\delta$. Write $U_\delta$ for the negative logarithmic potential of $\sigma*\phi_\delta$. Take $f=U_\delta*\phi_\delta$ in the last display. The left side is the square of the smoothed energy, and the last factor on the right is at most the smoothed energy by convolution contraction and integration by parts, since $-\Delta U_\delta=2\pi(\sigma*\phi_\delta)$ and the total mass is zero. Let $\delta\to0$. The energies converge by dominated convergence on the self and mutual terms, since the twice averaged negative logarithmic kernel is at most the original one by superharmonicity, and is bounded below on the relevant compact set. Now use the variational definition of capacity.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:obstruction}]
+Take $m$ independent uniform angles $\theta_i$. For any fixed positive integer $j$ their multiples $j\theta_i$ modulo $2\pi$ are again independent uniform angles. The expected sum of the squares of the gaps is $8\pi^2/(m+1)$. Indeed, measured from a specified sample point, the next gap divided by $2\pi$ has tail probability $(1-t)^{m-1}$ on $[0,1]$. Markov's inequality and $\sum_{j\ge1}1/(8j^2)<1/4$ allow us to require simultaneously for all $j\ge1$ that
+\[
+               \frac1{2\pi}\sum_i \gamma_i(j)^2\le32\pi j^2/m.
+\]
+Also require $|m^{-1}\sum_i \cos(j\theta_i)|\le m^{-1/8}$ up to $\exp((4m+2)^{1/3})$. The probability of violating this tends to zero by the exponential bound $2\exp(-m^{3/4}/2)$ per $j$ for independent mean-zero variables in $[-1,1]$. Thus both requirements hold for some choice, avoiding also all torsion coincidences of the angles, which have probability zero.
+
+Take $a=32/\sqrt m$ and $b_i$ distinct in $[1/(m\log m),2/(m\log m)]$. Form the $4m+2$ points
+\[
+                    e^{\pm a},\qquad e^{\pm b_i\pm\mathrm i\theta_i}
+                                \quad (1\le i\le m)
+\]
+with independent signs. The assertions on moments and logarithms follow immediately, the contribution of the two real points to the normalized $p$-quantity being $O_p(m^{1/2-1/p})$.
+
+For the capacity assertion let $S_j$ be the unit-length star at angles $\pm j\theta_i$. Its log capacity is at least $-32\pi j^2/m$ by Lemma~\ref{le:angles} and monotonicity. The required set contains $S_j$ and the positive segment to $R=\exp(ja)$. If $R\ge4$ the latter alone has capacity at least one. Otherwise map the exterior of $S_j$ conformally to the exterior disk, fixing infinity with positive leading coefficient $1/\capc(S_j)$. By real symmetry the positive ray is mapped to the positive ray from one, and the image of $R$ has modulus at least $R$ by Green function monotonicity since $S_j$ lies in the closed disk. By the one-slit calculation the log capacity after adjoining the segment is at least
+\[
+           -32\pi j^2/m+2\log\cosh(ja/2)
+                       \ \ge\ -32\pi j^2/m+j^2 a^2/8 >0 .
+\]
+For the last inequality use $0\le ja/2<\log2$ and $\cosh x\ge1+x^2/2$. This completes the proof.
+\end{proof}
+
+\begin{thebibliography}{10}
+\small
+\setlength{\itemsep}{3pt}
+\bibitem{Dim} V. Dimitrov.
+\href{https://annals.math.princeton.edu/articles/22975}{The Schinzel--Zassenhaus conjecture}.
+See also \href{https://arxiv.org/abs/1912.12545}{arXiv:1912.12545} for the square-root series.
+\bibitem{FM} P. Fili and Z. Miner.
+\href{https://arxiv.org/abs/0911.1975}{Orthogonal decomposition of the space of algebraic numbers and Lehmer's problem}. \href{https://arxiv.org/abs/0911.1975}{\texttt{arXiv:0911.1975}}.
+See Conjecture 1, $(\ast_p)$, and Theorem 4.
+\bibitem{IRZ} J.-W. M. van Ittersum, B. Ringeling and W. Zudilin.
+\href{https://arxiv.org/abs/2105.14837}{Hedgehogs in Lehmer's problem}.
+\emph{Bull. Aust. Math. Soc.} \textbf{105} (2022), 236--242.
+\bibitem{Saff} E. B. Saff.
+\href{https://arxiv.org/abs/1010.3760}{Logarithmic potential theory with applications to approximation theory}. \href{https://arxiv.org/abs/1010.3760}{\texttt{arXiv:1010.3760}}.
+\emph{Surv. Approx. Theory} \textbf{5} (2010), 165--200.
+\bibitem{Smy} C. J. Smyth.
+\href{https://arxiv.org/abs/math/0701397}{The Mahler measure of algebraic numbers: a survey}. \href{https://arxiv.org/abs/math/0701397}{\texttt{arXiv:math/0701397}}.
+2007, revised 2008, \S5.1.
+\end{thebibliography}
+\end{document}

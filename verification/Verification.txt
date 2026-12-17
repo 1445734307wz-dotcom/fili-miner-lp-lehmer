@@ -1,0 +1,50 @@
+Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Checking 29 modules together under import Mathlib
+Lean exit 0. Checked target declarations and transitive axiom dependencies.
+AV.arch_completion_degree  [Classical.choice, Quot.sound, propext]
+AV.complex_bridge  [Classical.choice, Quot.sound, propext]
+AV.cylinder_mass  [Classical.choice, Quot.sound, propext]
+AV.exists_unique_AV  [Classical.choice, Quot.sound, propext]
+AV.fili_miner_Lp  [Classical.choice, Quot.sound, propext]
+AV.finite_completion_degree  [Classical.choice, Quot.sound, propext]
+AV.full_statement  [Classical.choice, Quot.sound, propext]
+AV.integral_places  [Classical.choice, Quot.sound, propext]
+AV.invariant  [Classical.choice, Quot.sound, propext]
+AV.normalized_iff  [Classical.choice, Quot.sound, propext]
+AV.regular  [Classical.choice, Quot.sound, propext]
+AV.representation  [Classical.choice, Quot.sound, propext]
+AV.sharp_L2  [Classical.choice, Quot.sound, propext]
+AV.sharp_Lp  [Classical.choice, Quot.sound, propext]
+AV.unique_representative  [Classical.choice, Quot.sound, propext]
+StatementAudit.all_algebraic  [Classical.choice, Quot.sound, propext]
+
+SHA-256 (UTF-8, LF line endings)
+552a2ee2159840d7612f4de2743362e70fe297bfe01192f44cdfd3c684b904cf  LpLehmer/Arithmetic/Foundation.lean
+c71e32fc6022fedcf7d37e1ddffe14fd7d788c2e012ab78a132d65a0b11f111b  LpLehmer/Geometry/Slits.lean
+ed23875ba27c38fde902aad3cb372f90eb571b98594eb7e1b9432b2c9de701ad  LpLehmer/Geometry/Proper.lean
+0417c960e8710bbee9382a235a226dba3cbc0102e2ad27d62b745c60b4b3f4a5  LpLehmer/Euclidean/Basic.lean
+310af6d83121a6a19b3450443a559b05b7c13fccab1f08cda7584a5e640129eb  LpLehmer/Geometry/Factor.lean
+4aa5ac5202e96f9be7bec563af61e4bce21ec3e4a0bf0f75f4fd673a2e58aae6  LpLehmer/Geometry/ProductDisk.lean
+042dc5fe8363c70bbb5d5f443533d48bc90ebf5b6a187ef98f21484327ac5067  LpLehmer/Geometry/StarDisk.lean
+13bf8c3288cc45cf2cec4f1bcc4cc28e546d493fea99a97937200b72090b14f7  LpLehmer/Arithmetic/Mobius.lean
+fcb08537822e079e19793fd1415de079e22cd9448072967d3725ec65190a5a27  LpLehmer/Arithmetic/Outer.lean
+8ec1c90e5611d3945996d3946632f14b64a400ea119f6e75f09acbf8d47872f9  LpLehmer/Arithmetic/Bridge.lean
+414cd6443899183e197de0144d7c734cdb8df42a68fea674ca6b92ad9d075425  LpLehmer/Euclidean/Result.lean
+364f616290b829afb75eca9e3d19b13066bbb486cc3d1a4288ca87db849e1102  LpLehmer/Euclidean/Sharp.lean
+cbc3bc218113a108a981fcad12d0f18ab489c72e1e6ad9512ecc0c2bf2d61f23  LpLehmer/Euclidean/Statement.lean
+172f5fa1e2a5135bbca0c66900adb943735ccbb252b14b3916049c32a75cd60c  LpLehmer/LocalFields/Finite.lean
+3dee3bc8d495b2238d3aa8da6c3219f977be72b251d35b88835e014d37a698b9  LpLehmer/LocalFields/Count.lean
+303460a448484f883e5f2dac453b79152ff79153f7d137ea9c148bdcc083cd84  LpLehmer/LocalFields/Dimension.lean
+7ad5d218c2000d879242c91cae02098de776684c01b9106a949a06d53c547437  LpLehmer/Measure/Haar.lean
+d0acbc38ec973203a06b6516ce58d54674664724d5ba9135ab8c4784b2293fa8  LpLehmer/Measure/Space.lean
+32424d7b05ff54cbe95f6466f0ff90870de6fc2a96436442bce167c1b251d12c  LpLehmer/Measure/Integral.lean
+e9ea0b0b8ca7f57e5c049e278f7151e431b3000ff5dae59e75dd435047ee6ef1  LpLehmer/LocalFields/Completion.lean
+53f7e01d8e0d5ba406bebc690672b71c3c698fff554e7b8af3f29b5887b8e870  LpLehmer/Places/Places.lean
+d661e3c179bae2f725783130a3705e940c2129f62c724ad107f5280e2819dd73  LpLehmer/Places/Topology.lean
+5b6390c286df8ee401e8faf71c6f0dc7dbaa6b4211c3b6ae17e88347d8f6f7e0  LpLehmer/Measure/Regular.lean
+2c104059f18c64ad8bfda5aa438e3974501befd4a3065eb4ccaa84352ec25f48  LpLehmer/Measure/Unique.lean
+5c6b1a00ac33921b3bd7c974727fd179d6c87ba2b39c553eb2eb516fdff0edb5  LpLehmer/Measure/Theorem.lean
+0293b4db251f15944cb3d103106d906216cc23c224edc8282f240e0ee4765a1f  LpLehmer/Places/Normalization.lean
+49e2a74a92f8363ff68403e7999d0fd5995599ed0bffeddaf5cfc8279708d0c7  LpLehmer/Places/Ostrowski.lean
+647ce85d45d65d480cca87c8cb97d657d84a2bfa2eb1ff955e1ef02cdb5cb017  LpLehmer/Measure/Final.lean
+0dbfdf027eddd5b4cb4c9d31004cad55f39dea9cf80f89b3dfbdf6dc78e955d5  LpLehmer.lean

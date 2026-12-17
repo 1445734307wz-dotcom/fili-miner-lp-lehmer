@@ -1,0 +1,74 @@
+# The Fili–Miner Lᵖ Lehmer bound for 2 ≤ p ≤ ∞
+
+[Paper](paper/L2_Lehmer.pdf) · [Lean theorem](LpLehmer.lean) · [Proof guide](docs/ProofGuide.md) · [中文说明](docs/README.zh-CN.md)
+
+We prove [Fili and Miner’s Conjecture 1](https://arxiv.org/pdf/0911.1975#page=4) **for every exponent $2\le p\le\infty$**, with one constant independent of both the exponent and the algebraic number. The Lean 4 proof includes the endpoint $p=\infty$.
+
+For every nonzero algebraic number $\alpha$ that is not a root of unity, let $d=[\mathbb Q(\alpha):\mathbb Q]$. Then
+
+$$
+\boxed{\quad m_p(\alpha)=d\,\lVert f_\alpha\rVert_{L^p(Y,\lambda)}
+>\sqrt{\frac{2}{19}}\quad (2\le p\le\infty).\quad}
+$$
+
+Here $f_\alpha(y)=\log\lvert\alpha\rvert_y$ on the Allcock–Vaaler space of places of $\overline{\mathbb Q}$. We use the degree of $\alpha$ itself. The classical Lehmer conjecture corresponds to $p=1$ and remains outside the range of this result.
+
+**Review status.** This is a research draft with a machine-checked proof of the displayed bound. Independent mathematical review is pending. The assertion concerns the stated inequality and makes no claim of priority or optimality.
+
+## Why the same constant works throughout the range
+
+Put $K=\mathbb Q(\alpha)$ and $n_v=[K_v:\mathbb Q_{v_0}]/d$. The absolute values extend the usual ones on $\mathbb Q$. For $p<\infty$ the norm is the weighted $p$-mean of the absolute logarithms, and for $p=\infty$ it is their maximum. The space $Y$ has infinite total measure, so a global probability-space comparison would be invalid.
+
+**Units.** The logarithm vanishes at every finite place. The archimedean part has mass one, so its $L^p$ norms increase with $p$, including the essential supremum. The central estimate is
+
+$$
+m_2(\alpha)=\left(d\sum_{\sigma:K\hookrightarrow\mathbb C}
+   (\log\lvert\sigma\alpha\rvert)^2\right)^{1/2}>\sqrt{2/19}.
+$$
+
+**Nonunits.** At some finite place $v\mid q$ the logarithm is nonzero. With ramification index $e$ and residue degree $f$, the cylinder has mass $w=ef/d\le1$ and the absolute logarithm there is at least $(\log q)/e$. Taking $1/\infty=0$ gives
+
+$$
+m_p(\alpha)\ge d\,w^{1/p}\frac{\log q}{e}
+\ge d\,w\frac{\log q}{e}= f\log q\ge\log 2.
+$$
+
+This second argument also covers nonintegral algebraic numbers. Both steps are formalized in [LpLehmer.lean](LpLehmer.lean).
+
+## Repository map
+
+| Directory | Contents |
+|---|---|
+| [paper/](paper/) | [Typeset article](paper/L2_Lehmer.pdf) and [standalone LaTeX source](paper/L2_Lehmer.tex) |
+| [LpLehmer/](LpLehmer/) | The supporting proofs, grouped into six mathematical topics |
+| [docs/](docs/) | [Proof guide](docs/ProofGuide.md), [Chinese overview](docs/README.zh-CN.md) and [source credits](docs/NOTICE.md) |
+| [verification/](verification/) | [Recheck script](verification/verify.py), [source hashes and axiom audit](verification/Verification.txt) |
+
+The root file [LpLehmer.lean](LpLehmer.lean) contains the final argument. Start with `AV.sharp_Lp` for the explicit bound or `AV.fili_miner_Lp` for the uniform existential statement. The exponent type `ℝ≥0∞` includes infinity.
+
+## Reproduce
+
+Use Lean 4.37.0 as specified in `lean-toolchain` and the pinned Mathlib revision in [lakefile.toml](lakefile.toml). From the repository root run
+
+~~~sh
+lake exe cache get
+lake build
+lake env lean LpLehmer.lean
+~~~
+
+The last command prints both main theorem types and their axiom dependencies. For a second check, run
+
+~~~sh
+lake env python verification/verify.py
+~~~
+
+The script joins all 29 source modules in dependency order under a single Mathlib import. It checks the declarations without importing any project binaries. [Verification.txt](verification/Verification.txt) records the Lean version, checked declarations, dependencies and source hashes. The three accepted foundational axioms are `propext`, `Classical.choice` and `Quot.sound`. This uses the installed Lean kernel and Mathlib. It does not rebuild the foundations with a second kernel.
+
+To typeset the manuscript, change to the paper directory and run `pdflatex L2_Lehmer.tex` twice. The source uses the AMS article class and includes the appendix and bibliography. Its additional results on concentration and analytic examples have a separate scope from the formalized theorem.
+
+## References and provenance
+
+- Paul Fili and Zachary Miner, [Orthogonal decomposition of the space of algebraic numbers and Lehmer’s problem](https://arxiv.org/abs/0911.1975), Conjecture 1.
+- Daniel Allcock and Jeffrey D. Vaaler, [A Banach space determined by the Weil height](https://arxiv.org/abs/0808.1038), especially (1.7) and Theorem 5.
+- Vesselin Dimitrov, [The Schinzel–Zassenhaus conjecture](https://arxiv.org/abs/1912.12545).
+- [Source attribution and license scope](docs/NOTICE.md) identifies the parts adapted from the public Dimitrov formalization. This project was developed with OpenAI Codex assistance.
