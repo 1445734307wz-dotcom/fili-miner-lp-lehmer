@@ -62,22 +62,29 @@ For an algebraic unit the case $p=2$ reads
 where $\alpha_1,\ldots,\alpha_d$ are its conjugates.
 \end{theorem}
 
-\subsection*{Related work}
-Two earlier preprints treat the same range $2\le p\le\infty$ with
-the normalization above. In November 2026, shou~\cite{Shou} reported
-the stronger bound $\Tp(\alpha)\ge\sqrt{(\log 2)/5}$, using a trace
-map, integral Pad\'e approximants and divisibility of rectangular
-Hankel minors. In December 2026, Huang~\cite[Theorem~1]{Huang}
-reported $\Tp(\alpha)\ge\sqrt2/(3+\sqrt2)$ and supplied a Lean
+\subsection*{Related work and chronology}
+We completed the proof and its Lean formalization independently of
+the preprints by shou~\cite{Shou} and Zichen Huang~\cite{Huang}.
+We first learned of both papers during a literature search after
+making \href{https://github.com/1445734307wz-dotcom/fili-miner-lp-lehmer}{this project}
+public on 17 December 2026. Neither paper served as a source for
+our proof or code. We cite both to acknowledge their earlier results
+and the overlap in methods. We claim neither priority for the range
+of exponents nor optimality of the constant.
+
+Both preprints treat $2\le p\le\infty$ with the normalization above.
+The stronger bound $\Tp(\alpha)\ge\sqrt{(\log 2)/5}$ reported by
+shou~\cite{Shou} uses a trace map, integral Pad\'e approximants and
+rectangular Hankel minors. Huang~\cite[Theorem~1]{Huang}
+reports $\Tp(\alpha)\ge\sqrt2/(3+\sqrt2)$ and supplies a Lean
 formalization based on finite coefficient estimates. We have not
-independently verified either preprint. We claim neither priority for
-the range of exponents nor optimality of the constant.
+independently verified either preprint.
 
 Huang~\cite[\S\S2, 4]{Huang} also estimates each slit beyond a disk
-of variable radius. For units, he pairs \eqref{eq:clip} with its
-analogue for $\alpha^{-1}$. We use overlap on each ray in the
-reciprocal case to obtain \eqref{eq:omit}. Neither earlier height
-bound is needed in our proof.
+of variable radius and, for
+units, pairs \eqref{eq:clip} with its analogue for $\alpha^{-1}$.
+We use overlap on each ray in the reciprocal case to obtain
+\eqref{eq:omit}.
 
 \begin{prop}\label{pr:clip}
 For every non-torsion algebraic integer $\alpha\ne0$, put $x_i=\log|\alpha_i|$. For every real $t>0$,

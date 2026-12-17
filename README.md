@@ -17,6 +17,10 @@ Here $f_\alpha(y)=\log\lvert\alpha\rvert_y$ on the Allcock–Vaaler space of pla
 
 ## Prior work and comparison
 
+**Chronology and independence.** We completed the proof and its Lean formalization independently of the preprints by shou and Zichen Huang. We first learned of both preprints during a literature search **after we made this project public on 17 December 2026**. We cite them to acknowledge their earlier results and the overlap in methods. We did not use either preprint to develop the proof or the Lean code.
+
+The [initial commit](https://github.com/1445734307wz-dotcom/fili-miner-lp-lehmer/tree/b9ec85cf0391769e01f789202a8d4be422cf11f8) contains the manuscript and the full Lean proof. The [subsequent citation update](https://github.com/1445734307wz-dotcom/fili-miner-lp-lehmer/commit/c18c1ac3dd210b114b544a461ba883e166376df4) changed the manuscript and both READMEs without changing any Lean source. Our use of Dimitrov’s method and previously formalized components is documented in the [source credits](docs/NOTICE.md).
+
 All three bounds below use the same degree-scaled height $m_p$. The constants are listed in order of public release.
 
 | Work | Lower bound for $2\le p\le\infty$ | Approach |
@@ -29,7 +33,7 @@ The first two entries report the authors’ preprint claims. We have not indepen
 
 The overlap extends to the method. Both earlier papers use the single-slit capacity formula. Huang’s [Sections 2 and 4](https://github.com/Moonlight-1210/lp-lehmer-unit-lattice/blob/ea2b16a90111a496399d050c540d42abc5c6f628/Paper/Lehmer-Lp.tex#L238-L280) also use a variable disk and derive the [same truncated quadratic inequality for units](https://github.com/Moonlight-1210/lp-lehmer-unit-lattice/blob/ea2b16a90111a496399d050c540d42abc5c6f628/Paper/Lehmer-Lp.tex#L517-L527) as Proposition 2 of our paper. The common-disk comparison follows from [Renggli’s capacity inequality (1961)](https://doi.org/10.2140/pjm.1961.11.313). [Pritsker (2022)](https://doi.org/10.1016/j.jnt.2021.07.026) previously paired reflected conjugates to shorten cuts in a bound for the house.
 
-Our formalization constructs a [product of holomorphic slit factors](LpLehmer/Geometry/ProductDisk.lean) and proves the [identification with the Allcock–Vaaler norm](LpLehmer/Measure/Final.lean). The two preprints’ height bounds are not assumptions of the Lean proof.
+Our formalization constructs a [product of holomorphic slit factors](LpLehmer/Geometry/ProductDisk.lean) and proves the [identification with the Allcock–Vaaler norm](LpLehmer/Measure/Final.lean).
 
 ## Why the same constant works throughout the range
 

@@ -14,6 +14,10 @@ $$
 
 ## 先行工作与常数比较
 
+**研究与公开经过**　我们独立完成了数学证明和 Lean 形式化，并于 2026 年 12 月 17 日公开本项目。**在项目公开后的文献检索中，我们才首次了解到 shou 和 Zichen Huang 的两篇预印本。** 我们在证明和形式化过程中没有使用这两项工作的结果或代码。后来补充引用，是为了注明两项工作公开在先，并说明方法上的重合。
+
+[初始提交](https://github.com/1445734307wz-dotcom/fili-miner-lp-lehmer/tree/b9ec85cf0391769e01f789202a8d4be422cf11f8)已包含论文和完整的 Lean 证明。[随后补充引文的提交](https://github.com/1445734307wz-dotcom/fili-miner-lp-lehmer/commit/c18c1ac3dd210b114b544a461ba883e166376df4)只修改了论文和中英文 README，没有改动任何 Lean 源码。我们沿用了 Dimitrov 的方法，并复用了部分已有的形式化代码，详见[来源说明](NOTICE.md)。
+
 下表按公开时间排列。三项工作使用相同的次数归一化，均覆盖 $2\le p\le\infty$。
 
 | 工作 | 下界常数 | 方法 |
@@ -26,7 +30,7 @@ $$
 
 两份先行工作均使用了单条径向狭缝的容量公式。Huang 还使用了[可变半径圆盘](https://github.com/Moonlight-1210/lp-lehmer-unit-lattice/blob/ea2b16a90111a496399d050c540d42abc5c6f628/Paper/Lehmer-Lp.tex#L238-L280)，并对单位推导出[与本文命题 2 相同的截断平方和不等式](https://github.com/Moonlight-1210/lp-lehmer-unit-lattice/blob/ea2b16a90111a496399d050c540d42abc5c6f628/Paper/Lehmer-Lp.tex#L517-L527)。公共圆盘上的容量比较可由 [Renggli 1961 年的不等式](https://doi.org/10.2140/pjm.1961.11.313)推出。[Pritsker 2022 年的论文](https://doi.org/10.1016/j.jnt.2021.07.026)已用关于单位圆对称的共轭元配对来缩短割线，研究最大共轭模。
 
-本项目的 Lean 证明构造了[单缝全纯因子的乘积](../LpLehmer/Geometry/ProductDisk.lean)，并证明了[与 Allcock–Vaaler 空间上范数的对应](../LpLehmer/Measure/Final.lean)。形式化证明没有假设上述两份预印本的高度下界。
+本项目的 Lean 证明构造了[单缝全纯因子的乘积](../LpLehmer/Geometry/ProductDisk.lean)，并证明了[与 Allcock–Vaaler 空间上范数的对应](../LpLehmer/Measure/Final.lean)。
 
 ## 为什么可以从 2 推广到无穷
 
